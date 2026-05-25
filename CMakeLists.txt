@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.30)
 project(SimpleChatProgram VERSION 1.1.0 LANGUAGES CXX)
 
-option(BUILD_CLIENT_CLI "Build the client CLI" ON)
-option(BUILD_SERVER_CLI "Build the server CLI" ON)
+option(BUILD_CLIENT_CLI "Build the client CLI" OFF)
+option(BUILD_SERVER_CLI "Build the server CLI" OFF)
 
 message(STATUS "Build client CLI: ${BUILD_CLIENT_CLI}")
 message(STATUS "Build server CLI: ${BUILD_SERVER_CLI}")
@@ -16,6 +16,8 @@ endif()
 
 set(SCP_SERVER_SRC_FILES
     src/Server/ChatServer.cpp
+    src/Server/ChatServerUser.cpp
+    src/Server/ChatServerUserList.cpp
 )
 
 set(SCP_SERVER_CLI_SRC_FILES
